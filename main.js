@@ -1,17 +1,20 @@
-console.log(knightMoves([0, 0], [3, 3]));
+knightMoves([0, 0], [3, 3]);
 
 function knightMoves(start, target) {
   const tar = traverseBoard(start, target);
   const path = getPath(tar);
+
   printPathInfo(tar, path);
 }
 
 function printPathInfo(tar, path) {
-  console.log(`You made it in ${tar.distance} moves! Here's your path: `);
+  let string = `You made it in ${tar.distance} moves! Here's your path: \n`;
 
-  for (let index = path.length; index >= 0; index--) {
-    console.log(path[index]);
+  for (let index = path.length - 1; index >= 0; index--) {
+    string += `[${path[index].toString()}]\n`;
   }
+
+  console.log(string);
 }
 
 function getPath(node) {
